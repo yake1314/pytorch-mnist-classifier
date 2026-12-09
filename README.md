@@ -45,3 +45,5 @@ python predict.py
 - 使用白底黑字，数字完整、笔画清晰。
 - 当前脚本支持的图片格式以代码中的扩展名列表为准。
 脚本会进行黑白反转、裁剪、等比例缩放和居中处理。自定义图片与 MNIST 存在差异，实际识别效果可能低于 MNIST 测试集上的准确率。
+##预测结果（6次训练）
+<img width="1879" height="997" alt="image" src="https://github.com/user-attachments/assets/ea9abeb4-63fb-429e-a2ca-2a176cc2a3bf" />
