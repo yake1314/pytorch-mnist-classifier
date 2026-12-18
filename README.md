@@ -47,6 +47,7 @@ python predict.py
 脚本会进行黑白反转、裁剪、等比例缩放和居中处理。自定义图片与 MNIST 存在差异，实际识别效果可能低于 MNIST 测试集上的准确率。
 
 ## 预测结果（6次训练）
-![十张自写数字的预测结果](assets/prediction-example.webp)
+<img width="1856" height="989" alt="2384a9eb62b62ade3493042014fab475" src="https://github.com/user-attachments/assets/13fa6ecf-1985-4eeb-910b-2de642a74d45" />
+<img width="1879" height="997" alt="9eb03afd7f8cbe1e332f65217d90beda" src="https://github.com/user-attachments/assets/1f34fb15-c9e0-4060-ab86-0af497bc17ea" />
+<img width="1879" height="997" alt="85e3a4fc331dc05d189478ce824244dd" src="https://github.com/user-attachments/assets/9bebbbfc-871d-4e26-a65c-dba0f31b015f" />
 
-这组手写测试图识别正确 7／10 张。误判为 `1 → 3`、`5 → 3`、`7 → 9`。
