@@ -15,13 +15,15 @@ device = torch.device("cuda")
 #初始化模型
 model = nn.Sequential(
     nn.Flatten(),
-    nn.Linear(784,128),
+    nn.Linear(784,256),
+    nn.ReLU(),
+    nn.Linear(256,128),
     nn.ReLU(),
     nn.Linear(128,10)
 )
 #读取之前训练的权重
 weights = torch.load(
-    folder / "mnist_model.pth",
+    folder / "mnist_best.pth",
     map_location="cpu",
     #读取出来的权重先放cpu
     weights_only=True
@@ -34,9 +36,9 @@ model.eval()
 #模型切换为评估模式
 
 print("权重加载成功，模型设备位于",next(model.parameters()).device)
-print("测试图片目录:",folder/"handwritten_test")
+print("测试图片目录:",folder/"handwritten_test/宋体")
 
-image_folder = folder/"handwritten_test"
+image_folder = folder/"handwritten_test/Jokerman"
 image_paths = sorted(
     p for p in image_folder.iterdir()
     #iterdir->遍历文件夹中的文件和目录
@@ -58,14 +60,14 @@ for image_path in image_paths:
     digit = ImageOps.invert(image)
     #黑白反转
     #这里lambda是创建一个小函数，如果p>50返回255，否则返回0
-    mask = digit.point(lambda p: 255 if p > 50 else 0)
+    mask = digit.point(lambda p: 255 if p > 120 else 0)
     box = mask.getbbox()
 
     if box is None:
         raise ValueError(f"{image_path.name}：没有找到数字")
 
     # 裁剪并保持比例缩小
-    digit = digit.crop(box)
+    digit = mask.crop(box)
     digit.thumbnail((20, 20), Image.Resampling.LANCZOS)
 
     # 缩小后重新拉开明暗差距，让笔画更亮
